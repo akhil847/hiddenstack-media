@@ -22,12 +22,20 @@ const DEFAULTS = {
   handle: 'the.hiddenstack',
   mode: 'follow_first',
   message: 'Hey {username}! Here is the link you asked for:\n{link}\n\nFollow @{handle} so you catch the next one 👀',
-  ask_message: 'Hey {username}! 👋 Follow @{handle}, then reply DONE here and I will send you the link.',
+  ask_message: 'Hey {username}! 👋 Follow @{handle} (instagram.com/{handle}), then tap Done ✅ below and I will send you the link.',
   link_message: 'Thanks for following! 🙌 Here is the link:\n{link}',
-  not_yet_message: 'I cannot see your follow yet 👀 Follow @{handle}, then reply DONE again.',
+  not_yet_message: 'I cannot see your follow yet 👀 Follow @{handle} (instagram.com/{handle}), then tap Done ✅ again.',
+  wait_message: 'No rush! Follow @{handle} (instagram.com/{handle}) and tap Done ✅ when you are ready.',
   public_replies: ['Sent you a DM 📩', 'Check your DMs 📩', 'Just sent it to your DMs 👀', 'DM sent, enjoy 📩'],
   max_nudges: 2,
 };
+
+// Tap-to-reply buttons under the DM. Tapping one sends that text back to us.
+export const BUTTONS = [
+  { content_type: 'text', title: 'Done ✅', payload: 'FOLLOW_DONE' },
+  { content_type: 'text', title: 'Not yet', payload: 'NOT_YET' },
+];
+const isNotYet = (msg) => msg?.quick_reply?.payload === 'NOT_YET' || /^\s*not\s*yet/i.test(msg?.text || msg?.message || '');
 
 export function matches(text, keywords) {
   const t = String(text || '').toLowerCase();
@@ -98,6 +106,17 @@ async function ruleFor(env, mediaId, tok) {
   return r.by_permalink[link.replace(/\/$/, '')] || null;
 }
 
+// Send a DM, with the Done / Not yet buttons when asked. If Instagram refuses
+// the buttons, send the plain text instead.
+async function dm(igId, tok, recipient, text, buttons) {
+  if (buttons) {
+    try {
+      return await call(`${igId}/messages`, { method: 'POST', tok, json: { recipient, message: { text, quick_replies: BUTTONS } } });
+    } catch (e) { console.log('buttons refused, sending plain text', e.message); }
+  }
+  return call(`${igId}/messages`, { method: 'POST', tok, json: { recipient, message: { text } } });
+}
+
 async function onComment(env, igId, v) {
   const tok = await token(env);
   if (!v?.id || !v.text || v.from?.id === igId) return 'skip: own or empty';
@@ -112,7 +131,7 @@ async function onComment(env, igId, v) {
   const followFirst = d.mode === 'follow_first' && d.link;
   const text = fill(followFirst ? d.ask_message : d.message, vars);
 
-  const sent = await call(`${igId}/messages`, { method: 'POST', tok, json: { recipient: { comment_id: v.id }, message: { text } } });
+  const sent = await dm(igId, tok, { comment_id: v.id }, text, followFirst);
   if (followFirst && sent.recipient_id) {
     await env.DM.put(`p:${sent.recipient_id}`, JSON.stringify({ ...vars, nudges: 0, link_message: d.link_message, not_yet_message: d.not_yet_message, max_nudges: d.max_nudges }), { expirationTtl: 2 * DAY });
   }
@@ -133,6 +152,11 @@ async function onMessage(env, igId, m) {
   const p = JSON.parse(raw);
   const tok = await token(env);
 
+  if (isNotYet(m.message)) {
+    await dm(igId, tok, { id: m.sender.id }, fill(DEFAULTS.wait_message, p), true);
+    return `waiting on @${p.username}`;
+  }
+
   let follows = true; // if Instagram will not say, give the link
   try {
     const prof = await call(`${m.sender.id}?fields=is_user_follow_business`, { tok });
@@ -141,7 +165,7 @@ async function onMessage(env, igId, m) {
 
   const done = follows || p.nudges >= (p.max_nudges ?? DEFAULTS.max_nudges);
   const text = fill(done ? (p.link_message || DEFAULTS.link_message) : (p.not_yet_message || DEFAULTS.not_yet_message), p);
-  await call(`${igId}/messages`, { method: 'POST', tok, json: { recipient: { id: m.sender.id }, message: { text } } });
+  await dm(igId, tok, { id: m.sender.id }, text, !done);
   if (done) await env.DM.delete(key);
   else await env.DM.put(key, JSON.stringify({ ...p, nudges: p.nudges + 1 }), { expirationTtl: 2 * DAY });
   return done ? `link sent to @${p.username}` : `nudge to @${p.username}`;

@@ -37,14 +37,22 @@ const DEFAULTS = {
   handle: 'the.hiddenstack',
   mode: 'follow_first',
   message: 'Hey {username}! Here is the link you asked for:\n{link}\n\nFollow @{handle} so you catch the next one 👀',
-  ask_message: 'Hey {username}! 👋 Follow @{handle}, then reply DONE here and I will send you the link.',
+  ask_message: 'Hey {username}! 👋 Follow @{handle} (instagram.com/{handle}), then tap Done ✅ below and I will send you the link.',
   link_message: 'Thanks for following! 🙌 Here is the link:\n{link}',
-  not_yet_message: 'I cannot see your follow yet 👀 Follow @{handle}, then reply DONE again.',
+  not_yet_message: 'I cannot see your follow yet 👀 Follow @{handle} (instagram.com/{handle}), then tap Done ✅ again.',
+  wait_message: 'No rush! Follow @{handle} (instagram.com/{handle}) and tap Done ✅ when you are ready.',
   max_nudges: 2,
   pending_hours: 48,
   public_replies: ['Sent you a DM 📩', 'Check your DMs 📩', 'Just sent it to your DMs 👀', 'DM sent, enjoy 📩'],
   ...config.defaults,
 };
+
+// Tap-to-reply buttons under the DM. Tapping one sends that text back to us.
+const BUTTONS = [
+  { content_type: 'text', title: 'Done ✅', payload: 'FOLLOW_DONE' },
+  { content_type: 'text', title: 'Not yet', payload: 'NOT_YET' },
+];
+const isNotYet = (msg) => msg?.quick_reply?.payload === 'NOT_YET' || /^\s*not\s*yet/i.test(msg?.text || msg?.message || '');
 
 /** Keyword match: the keyword as a whole word, any case. "chips", "CHIPS!" and "chips please" all match. */
 export function matches(text, keywords) {
@@ -117,10 +125,19 @@ async function handleReplies({ enc, send, userId }) {
     const p = state.pending[igsid];
 
     const { body: full } = await http(`${api(cv.id)}?fields=messages{from,message,created_time}&access_token=${enc}`);
-    const replied = (full.messages?.data || []).some(
+    const replies = (full.messages?.data || []).filter(
       (msg) => msg.from?.id === igsid && new Date(msg.created_time).getTime() > new Date(p.asked_at).getTime(),
     );
-    if (!replied) continue;
+    if (!replies.length) continue;
+    const latest = replies.sort((a, z) => new Date(z.created_time) - new Date(a.created_time))[0];
+    if (isNotYet(latest)) {
+      if (!DRY) {
+        try { await send({ id: igsid }, fill(DEFAULTS.wait_message, { username: p.user, link: p.link, handle: p.handle }), true); p.asked_at = new Date().toISOString(); }
+        catch (e) { log(`reply to @${p.user} failed: ${e.message}`); }
+      }
+      log(`@${p.user} said not yet`);
+      continue;
+    }
 
     // Do they follow us? If Instagram will not say, give them the link anyway.
     let follows = true;
@@ -139,7 +156,7 @@ async function handleReplies({ enc, send, userId }) {
 
     if (DRY) { log(`DRY RUN reply to @${p.user}: follows=${follows} -> "${text.replace(/\n/g, ' / ')}"`); continue; }
     try {
-      await send({ id: igsid }, text);
+      await send({ id: igsid }, text, !done);
       if (done) {
         log(`link sent to @${p.user} (${follows ? 'follows' : 'gave link after nudges'})`);
         delete state.pending[igsid];
@@ -162,11 +179,18 @@ async function main() {
   const { body: me } = await http(`${api(meId)}?fields=${meId === 'me' ? 'user_id,' : ''}username&access_token=${enc}`);
   const userId = process.env.IG_USER_ID || me.user_id || me.id;
   const myName = (me.username || '').toLowerCase();
-  const send = (recipient, text) => http(api(`${userId}/messages`), {
+  const post = (recipient, message) => http(api(`${userId}/messages`), {
     method: 'POST',
     headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' },
-    body: JSON.stringify({ recipient, message: { text } }),
+    body: JSON.stringify({ recipient, message }),
   });
+  // With buttons = Done / Not yet under the DM; plain text if Instagram refuses them.
+  const send = async (recipient, text, buttons) => {
+    if (buttons) {
+      try { return await post(recipient, { text, quick_replies: BUTTONS }); } catch (e) { log(`buttons refused: ${e.message}`); }
+    }
+    return post(recipient, { text });
+  };
 
   await handleReplies({ enc, send, userId });
 
@@ -206,7 +230,7 @@ async function main() {
 
       const rec = { at: new Date().toISOString(), media: m.id, user: c.username };
       try {
-        const { body: r } = await send({ comment_id: c.id }, dmText);
+        const { body: r } = await send({ comment_id: c.id }, dmText, followFirst);
         rec.dm = true;
         sent++;
         if (followFirst && r.recipient_id) {
