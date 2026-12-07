@@ -54,4 +54,10 @@ for (const host of ['graph.instagram.com', 'graph.facebook.com']) {
   } catch (e) { bad('  comments permission', e.message); }
 }
 
+// Webhook subscription: is this app subscribed to the account's comments and messages?
+try {
+  const r = await get(`https://graph.facebook.com/${VER}/${igId}/subscribed_apps?access_token=${tok}`);
+  ok('webhook subscription', JSON.stringify((r.data || []).map((a) => ({ app: a.name || a.id, fields: a.subscribed_fields }))));
+} catch (e) { bad('webhook subscription', e.message); }
+
 console.log(out.join('\n'));
