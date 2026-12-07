@@ -41,16 +41,23 @@ const captionFile = path.join(reelDir, 'caption.txt');
 if (!fs.existsSync(captionFile)) fail(`no caption.txt in ${reelDir}`);
 
 // Split caption.txt into IG caption and YouTube fields.
+// Optional comment-to-DM lines: "DM keyword: CHIPS", "DM link: https://...",
+// "DM message: ..." (only for the follow-first link message, use {link}).
 let ytTitle = '';
 let ytTags = [];
+const dm = {};
 const captionLines = [];
 for (const line of fs.readFileSync(captionFile, 'utf8').replace(/\r/g, '').split('\n')) {
   const t = line.match(/^YouTube title:\s*(.+)$/i);
   const g = line.match(/^YouTube tags:\s*(.+)$/i);
+  const d = line.match(/^DM (keyword|link|message):\s*(.+)$/i);
   if (t) ytTitle = t[1].trim();
   else if (g) ytTags = g[1].split(',').map((s) => s.trim()).filter(Boolean);
+  else if (d) dm[d[1].toLowerCase()] = d[2].trim();
   else captionLines.push(line);
 }
+if (dm.keyword && !dm.link) fail('caption.txt has "DM keyword:" but no "DM link:"');
+if (dm.link && !/^https?:\/\//.test(dm.link)) fail('"DM link:" must start with http');
 const caption = captionLines.join('\n').trim();
 if (!caption) fail('caption.txt has no caption text');
 if (platforms.includes('youtube') && !ytTitle) fail('caption.txt needs a "YouTube title:" line');
@@ -73,6 +80,9 @@ const post = {
   caption,
   youtube: { title: ytTitle, tags: ytTags, privacy: 'public', category_id: '28' },
   instagram: { share_to_feed: true },
+  dm: dm.keyword
+    ? { keyword: dm.keyword.split(',').map((s) => s.trim()).filter(Boolean), link: dm.link, ...(dm.message ? { link_message: dm.message } : {}) }
+    : null,
   video: 'reel.mp4',
   video_release: tag,
   cover: coverName ? 'cover.png' : null,

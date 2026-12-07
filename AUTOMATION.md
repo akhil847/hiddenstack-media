@@ -23,6 +23,48 @@ comes. Your PC can be off.
 `caption.txt` is read like this: the `YouTube title:` and `YouTube tags:` lines
 go to YouTube, and everything else is the Instagram caption and YouTube description.
 
+## Comment-to-DM (follow first)
+
+When someone comments a reel's keyword, the **Comment to DM** workflow runs
+every 15 minutes and does this:
+
+1. Replies under the comment, for example "Sent you a DM 📩".
+2. DMs them: "Follow @hiddenstack.tech, then reply DONE here and I will send you the link."
+3. When they reply, it checks whether they follow. If they do, it sends the link.
+   If not, it nudges them up to 2 times, then sends the link anyway so nobody is
+   left angry. To change that, edit `max_nudges` in `scripts/comment-dm.mjs`.
+
+To turn it on for a reel, add these lines to its `caption.txt` before queueing:
+
+```
+DM keyword: CHIPS
+DM link: https://youtube.com/...
+```
+
+You can list several keywords separated by commas. Keywords match as whole
+words in any case, so "chips", "CHIPS!" and "chips please" all count. The caption
+or the voice should tell people which word to comment.
+
+For reels posted before this, add them to `dm-config.json`:
+
+```json
+"posts": [
+  { "permalink": "https://www.instagram.com/reel/XXXX/", "keyword": ["CHIPS"], "link": "https://..." }
+]
+```
+
+Use `"mode": "soft"` on a post to send the link at once, with a follow ask.
+
+**Needs:** In the Instagram app, go to Settings, then Messages and story replies,
+then Message controls, then Connected tools, and turn on **Allow access to
+messages**. The token must include `instagram_business_manage_comments` and
+`instagram_business_manage_messages`.
+
+**Limits:** Instagram allows one private DM per comment, within 7 days of the
+comment. The follow check and link need the person to reply, which opens a
+24-hour window. Who was answered is saved in `dm-state.json`, so nobody gets
+the same DM twice.
+
 ## Checking and fixing
 
 - **Did it post?** Look at `published/<slug>/post.json`. It has the links.
@@ -112,4 +154,5 @@ Run **Publish reels** by hand with dry run ticked, then queue one real reel.
 - `scripts/youtube.mjs`, `scripts/instagram.mjs` handle each platform's upload
 - `scripts/add-post.mjs` queues a finished reel
 - `scripts/youtube-auth.mjs` does the one-time YouTube sign-in
+- `scripts/comment-dm.mjs` answers keyword comments (run by `.github/workflows/comment-dm.yml`)
 - `.github/workflows/refresh-instagram-token.yml` renews the Instagram token weekly
