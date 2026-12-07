@@ -153,6 +153,7 @@ async function handleReplies({ enc, send }) {
 }
 
 async function main() {
+  if (!process.env.IG_ACCESS_TOKEN) { log('No IG_ACCESS_TOKEN yet, nothing to do.'); return; }
   const token = need('IG_ACCESS_TOKEN');
   const enc = encodeURIComponent(token);
   const { body: me } = await http(`${api('me')}?fields=user_id,username&access_token=${enc}`);
