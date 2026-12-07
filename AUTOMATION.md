@@ -104,8 +104,14 @@ by hand only if the worker was down. Do not schedule it while the worker is live
    - **Callback URL:** the worker address plus `/webhook`
    - **Verify token:** the same word as `VERIFY_TOKEN`
    - Click **Verify and save**, then subscribe to `comments` and `messages`.
-6. Test: comment the keyword on a reel from another account. The DM should
-   arrive within seconds.
+   - Switch **Webhook Subscription** on for the account in step 2.
+   - **Publish the app** (left menu, **Publish**). While it is unpublished, Meta
+     only sends alerts for accounts with a role on the app.
+6. Test: comment `HSTEST` on reel DgoHDFUBuUy from another account (a test
+   rule in `dm-config.json`). The DM should arrive within seconds.
+
+This was set up and tested live on 2026-12-07: the DM came in about 1 second,
+and the link came after Done.
 
 **Watch it live:** run `npx wrangler tail` in `dm-worker` to see each comment
 and DM as it happens.
