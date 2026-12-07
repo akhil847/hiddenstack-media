@@ -8,6 +8,7 @@ import { execFileSync } from 'node:child_process';
 import { listQueue, readPost, writePost, zonedToUtc, DONE, log } from './lib.mjs';
 import { uploadYouTube } from './youtube.mjs';
 import { uploadInstagram } from './instagram.mjs';
+import { buildDmRules } from './dm-rules.mjs';
 
 const DRY = process.env.DRY_RUN === '1' || process.env.DRY_RUN === 'true';
 const ONLY = process.env.ONLY || '';
@@ -90,6 +91,9 @@ for (const dir of listQueue()) {
     log(`${slug}: all platforms done, moved to published/`);
   }
 }
+
+// Keep the instant DM worker's keyword list current.
+if (!DRY) buildDmRules();
 
 if (failures) {
   log(`${failures} upload(s) failed. See queue/*/post.json status.`);

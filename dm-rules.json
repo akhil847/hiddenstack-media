@@ -1,0 +1,8 @@
+{
+  "defaults": {
+    "handle": "the.hiddenstack",
+    "mode": "follow_first"
+  },
+  "by_media_id": {},
+  "by_permalink": {}
+}

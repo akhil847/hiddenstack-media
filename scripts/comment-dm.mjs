@@ -32,7 +32,7 @@ state.pending ||= {};
 // reply, the bot checks they follow, then sends the link.
 // mode "soft": first DM has the link plus a follow ask.
 const DEFAULTS = {
-  handle: 'hiddenstack.tech',
+  handle: 'the.hiddenstack',
   mode: 'follow_first',
   message: 'Hey {username}! Here is the link you asked for:\n{link}\n\nFollow @{handle} so you catch the next one 👀',
   ask_message: 'Hey {username}! 👋 Follow @{handle}, then reply DONE here and I will send you the link.',

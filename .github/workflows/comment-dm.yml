@@ -1,8 +1,9 @@
-name: Comment to DM
+name: Comment to DM (backup)
 
+# Backup only. The instant Cloudflare worker (dm-worker/) answers comments.
+# Run this by hand if the worker was down, to catch comments it missed.
+# Do not add a schedule while the worker is live, or people can get two DMs.
 on:
-  schedule:
-    - cron: '7,22,37,52 * * * *'   # between the publish runs
   workflow_dispatch:
     inputs:
       dry_run:

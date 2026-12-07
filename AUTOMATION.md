@@ -29,10 +29,10 @@ When someone comments a reel's keyword, the **Comment to DM** workflow runs
 every 15 minutes and does this:
 
 1. Replies under the comment, for example "Sent you a DM 📩".
-2. DMs them: "Follow @hiddenstack.tech, then reply DONE here and I will send you the link."
+2. DMs them: "Follow @the.hiddenstack, then reply DONE here and I will send you the link."
 3. When they reply, it checks whether they follow. If they do, it sends the link.
    If not, it nudges them up to 2 times, then sends the link anyway so nobody is
-   left angry. To change that, edit `max_nudges` in `scripts/comment-dm.mjs`.
+   left angry. To change that, set `"max_nudges"` under `defaults` in `dm-config.json`.
 
 To turn it on for a reel, add these lines to its `caption.txt` before queueing:
 
@@ -62,8 +62,54 @@ messages**. The token must include `instagram_business_manage_comments` and
 
 **Limits:** Instagram allows one private DM per comment, within 7 days of the
 comment. The follow check and link need the person to reply, which opens a
-24-hour window. Who was answered is saved in `dm-state.json`, so nobody gets
-the same DM twice.
+24-hour window.
+
+### Instant replies: the Cloudflare worker
+
+The bot runs on Cloudflare Workers (free plan), in `dm-worker/`. Instagram sends
+it a webhook the moment someone comments or DMs, and it answers in about a
+second. It reads the keywords from `dm-rules.json`, which the publish workflow
+rebuilds from `published/*/post.json` and `dm-config.json`. It renews its own
+Instagram token every Monday.
+
+The GitHub workflow **Comment to DM (backup)** does the same job slowly. Run it
+by hand only if the worker was down. Do not schedule it while the worker is live.
+
+**One-time setup:**
+
+1. Make a free account at dash.cloudflare.com.
+2. In PowerShell, go to the `hiddenstack-media\dm-worker` folder, then run:
+
+   ```
+   npx wrangler login
+   npx wrangler kv namespace create DM
+   ```
+
+   Paste the `id` it prints into `wrangler.toml` where it says `PASTE_KV_ID_HERE`.
+3. Save 3 secrets. Each command asks for the value and hides it:
+
+   ```
+   npx wrangler secret put IG_ACCESS_TOKEN
+   npx wrangler secret put APP_SECRET
+   npx wrangler secret put VERIFY_TOKEN
+   ```
+
+   - `IG_ACCESS_TOKEN`: the same Instagram token as in GitHub.
+   - `APP_SECRET`: in the Meta app, open **App settings**, then **Basic**, then
+     **App secret**. Use the Instagram app secret if the Instagram setup page
+     shows its own.
+   - `VERIFY_TOKEN`: any long random word you make up. You type it again in step 5.
+4. Run `npx wrangler deploy`. It prints the worker's address, like
+   `https://hiddenstack-dm.<name>.workers.dev`.
+5. In the Meta app's Instagram setup page, under **Configure webhooks**:
+   - **Callback URL:** the worker address plus `/webhook`
+   - **Verify token:** the same word as `VERIFY_TOKEN`
+   - Click **Verify and save**, then subscribe to `comments` and `messages`.
+6. Test: comment the keyword on a reel from another account. The DM should
+   arrive within seconds.
+
+**Watch it live:** run `npx wrangler tail` in `dm-worker` to see each comment
+and DM as it happens.
 
 ## Checking and fixing
 
@@ -113,7 +159,7 @@ Needs a Creator or Business Instagram account.
 1. Go to developers.facebook.com, then **My Apps**, then **Create app**, and pick
    the use case for managing messaging and content on Instagram.
 2. In the app, open **Instagram**, then **API setup with Instagram login**.
-3. Under **Generate access tokens**, add @hiddenstack.tech and click **Generate token**.
+3. Under **Generate access tokens**, add @the.hiddenstack and click **Generate token**.
    You get a long-lived token that lasts 60 days.
 4. Save it to GitHub yourself. The command asks for the value and hides it:
 
@@ -154,5 +200,7 @@ Run **Publish reels** by hand with dry run ticked, then queue one real reel.
 - `scripts/youtube.mjs`, `scripts/instagram.mjs` handle each platform's upload
 - `scripts/add-post.mjs` queues a finished reel
 - `scripts/youtube-auth.mjs` does the one-time YouTube sign-in
-- `scripts/comment-dm.mjs` answers keyword comments (run by `.github/workflows/comment-dm.yml`)
+- `dm-worker/` answers keyword comments instantly on Cloudflare
+- `scripts/dm-rules.mjs` builds `dm-rules.json` for the worker
+- `scripts/comment-dm.mjs` is the slow backup bot (`.github/workflows/comment-dm.yml`, manual only)
 - `.github/workflows/refresh-instagram-token.yml` renews the Instagram token weekly
