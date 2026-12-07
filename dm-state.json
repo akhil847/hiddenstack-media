@@ -1,0 +1,30 @@
+{
+  "handled": {
+    "17982880800069992": {
+      "at": "2026-12-07T03:10:07.591Z",
+      "media": "17926848456223503",
+      "user": "iamahkill",
+      "dm": true,
+      "waiting_follow": true,
+      "replied": true
+    },
+    "18032538008920611": {
+      "at": "2026-12-07T03:10:12.024Z",
+      "media": "17926848456223503",
+      "user": "iamahkill",
+      "dm": true,
+      "waiting_follow": true,
+      "replied": true
+    }
+  },
+  "pending": {
+    "1682443466944055": {
+      "user": "iamahkill",
+      "link": "https://akhil847.github.io/hiddenstack-media/",
+      "handle": "the.hiddenstack",
+      "slug": "https://www.instagram.com/reel/DgoHDFUBuUy/",
+      "asked_at": "2026-12-07T03:10:12.024Z",
+      "nudges": 0
+    }
+  }
+}
