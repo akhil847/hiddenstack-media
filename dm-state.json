@@ -17,14 +17,5 @@
       "replied": true
     }
   },
-  "pending": {
-    "1682443466944055": {
-      "user": "iamahkill",
-      "link": "https://akhil847.github.io/hiddenstack-media/",
-      "handle": "the.hiddenstack",
-      "slug": "https://www.instagram.com/reel/DgoHDFUBuUy/",
-      "asked_at": "2026-12-07T03:10:12.024Z",
-      "nudges": 0
-    }
-  }
+  "pending": {}
 }
