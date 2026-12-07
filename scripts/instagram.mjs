@@ -1,9 +1,11 @@
-// Instagram Reels publishing (Instagram API with Instagram Login).
+// Instagram Reels publishing (Instagram Graph API, business token).
 // Uses resumable upload, so the video does not need a public URL.
 import fs from 'node:fs';
 import { http, need, log, sleep } from './lib.mjs';
 
-const HOST = process.env.IG_GRAPH_HOST || 'graph.instagram.com';
+// Never-expiring business token (Unified login) uses graph.facebook.com.
+// An Instagram-login token (IGAA...) would use graph.instagram.com.
+const HOST = process.env.IG_GRAPH_HOST || 'graph.facebook.com';
 const VER = process.env.IG_API_VERSION || 'v24.0';
 const api = (p) => `https://${HOST}/${VER}/${p}`;
 

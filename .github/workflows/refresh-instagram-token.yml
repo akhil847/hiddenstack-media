@@ -1,9 +1,8 @@
 name: Refresh Instagram token
 
-# Instagram long-lived tokens last 60 days. Refresh weekly so it never expires.
+# Only for a 60-day Instagram-login token (starts with IGAA).
+# The current token is the never-expiring business kind, so this is manual only.
 on:
-  schedule:
-    - cron: '17 6 * * 1'
   workflow_dispatch:
 
 jobs:

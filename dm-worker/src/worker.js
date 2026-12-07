@@ -11,8 +11,11 @@
 //
 // Bindings (wrangler.toml): KV namespace DM. Secrets: IG_ACCESS_TOKEN, APP_SECRET, VERIFY_TOKEN.
 
+// The never-expiring business token (Unified login) uses graph.facebook.com.
+// Set IG_HOST = "graph.instagram.com" in wrangler.toml for an Instagram-login (IGAA...) token.
 const VER = 'v24.0';
-const API = `https://graph.instagram.com/${VER}`;
+let API = `https://graph.facebook.com/${VER}`;
+const setHost = (env) => { API = `https://${env.IG_HOST || 'graph.facebook.com'}/${VER}`; };
 const DAY = 86400;
 
 const DEFAULTS = {
@@ -157,6 +160,7 @@ export async function handle(env, payload) {
 
 export default {
   async fetch(req, env, ctx) {
+    setHost(env);
     const url = new URL(req.url);
     if (url.pathname !== '/webhook') return new Response('ok');
 
@@ -180,8 +184,10 @@ export default {
     return new Response('method not allowed', { status: 405 });
   },
 
-  // Weekly: refresh the 60-day Instagram token and keep it in KV.
+  // Weekly: refresh a 60-day Instagram-login token and keep it in KV.
+  // The never-expiring business token needs no refresh, so this only runs on graph.instagram.com.
   async scheduled(_event, env) {
+    if ((env.IG_HOST || 'graph.facebook.com') !== 'graph.instagram.com') return;
     const tok = await token(env);
     const res = await fetch(`https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=${encodeURIComponent(tok)}`);
     const body = await res.json().catch(() => ({}));

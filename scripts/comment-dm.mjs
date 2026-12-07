@@ -13,7 +13,9 @@ import { fileURLToPath } from 'node:url';
 import { ROOT, DONE, http, need, log } from './lib.mjs';
 
 const DRY = process.env.DRY_RUN === '1' || process.env.DRY_RUN === 'true';
-const HOST = process.env.IG_GRAPH_HOST || 'graph.instagram.com';
+// Never-expiring business token (Unified login) uses graph.facebook.com.
+// An Instagram-login token (IGAA...) would use graph.instagram.com.
+const HOST = process.env.IG_GRAPH_HOST || 'graph.facebook.com';
 const VER = process.env.IG_API_VERSION || 'v24.0';
 const api = (p) => `https://${HOST}/${VER}/${p}`;
 const DAY = 86400000;
@@ -91,7 +93,7 @@ async function getAll(url) {
  * Follow-first, part 2: people who were asked to follow and have replied since.
  * A reply opens Instagram's 24-hour window, so we may message them again.
  */
-async function handleReplies({ enc, send }) {
+async function handleReplies({ enc, send, userId }) {
   const ids = Object.keys(state.pending);
   if (!ids.length) return;
 
@@ -106,7 +108,7 @@ async function handleReplies({ enc, send }) {
   if (!Object.keys(state.pending).length) return;
 
   const oldest = Math.min(...Object.values(state.pending).map((p) => new Date(p.asked_at).getTime()));
-  const convos = await getAll(`${api('me/conversations')}?platform=instagram&fields=participants,updated_time&limit=50&access_token=${enc}`);
+  const convos = await getAll(`${api(`${userId}/conversations`)}?platform=instagram&fields=participants,updated_time&limit=50&access_token=${enc}`);
 
   for (const cv of convos) {
     if (new Date(cv.updated_time).getTime() < oldest) continue;
@@ -156,7 +158,8 @@ async function main() {
   if (!process.env.IG_ACCESS_TOKEN) { log('No IG_ACCESS_TOKEN yet, nothing to do.'); return; }
   const token = need('IG_ACCESS_TOKEN');
   const enc = encodeURIComponent(token);
-  const { body: me } = await http(`${api('me')}?fields=user_id,username&access_token=${enc}`);
+  const meId = process.env.IG_USER_ID || 'me';
+  const { body: me } = await http(`${api(meId)}?fields=${meId === 'me' ? 'user_id,' : ''}username&access_token=${enc}`);
   const userId = process.env.IG_USER_ID || me.user_id || me.id;
   const myName = (me.username || '').toLowerCase();
   const send = (recipient, text) => http(api(`${userId}/messages`), {
@@ -165,7 +168,7 @@ async function main() {
     body: JSON.stringify({ recipient, message: { text } }),
   });
 
-  await handleReplies({ enc, send });
+  await handleReplies({ enc, send, userId });
 
   const since = Date.now() - WINDOW_DAYS * DAY;
   const media = (await getAll(`${api(`${userId}/media`)}?fields=id,permalink,timestamp&limit=50&access_token=${enc}`))

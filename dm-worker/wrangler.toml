@@ -4,12 +4,13 @@ compatibility_date = "2026-11-01"
 
 [vars]
 RULES_URL = "https://raw.githubusercontent.com/akhil847/hiddenstack-media/main/dm-rules.json"
+IG_HOST = "graph.facebook.com"
 
 # Run "npx wrangler kv namespace create DM" and paste the id it prints here.
 [[kv_namespaces]]
 binding = "DM"
 id = "PASTE_KV_ID_HERE"
 
-# Refresh the Instagram token every Monday 06:17 UTC.
+# Weekly token refresh. Does nothing for the never-expiring business token.
 [triggers]
 crons = ["17 6 * * 1"]
