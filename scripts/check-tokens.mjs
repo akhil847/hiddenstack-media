@@ -36,8 +36,8 @@ const VER = 'v24.0';
 for (const host of ['graph.instagram.com', 'graph.facebook.com']) {
   const api = (p) => `https://${host}/${VER}/${p}${p.includes('?') ? '&' : '?'}access_token=${tok}`;
   try {
-    const me = await get(api(`${igId}?fields=username,account_type`));
-    ok(`Instagram on ${host}`, `@${me.username} (${me.account_type || 'type hidden'})`);
+    const me = await get(api(`${igId}?fields=username,followers_count,media_count`));
+    ok(`Instagram on ${host}`, `@${me.username} (${me.followers_count} followers, ${me.media_count} posts)`);
   } catch (e) { bad(`Instagram on ${host}`, e.message); continue; }
   const checks = [
     ['read media', `${igId}/media?fields=id&limit=1`],
