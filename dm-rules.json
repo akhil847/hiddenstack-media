@@ -4,5 +4,13 @@
     "mode": "follow_first"
   },
   "by_media_id": {},
-  "by_permalink": {}
+  "by_permalink": {
+    "https://www.instagram.com/reel/DgoHDFUBuUy": {
+      "test": true,
+      "keyword": [
+        "HSTEST"
+      ],
+      "link": "https://akhil847.github.io/hiddenstack-media/"
+    }
+  }
 }
