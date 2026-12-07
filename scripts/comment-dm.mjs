@@ -172,7 +172,7 @@ async function main() {
 
   const since = Date.now() - WINDOW_DAYS * DAY;
   const media = (await getAll(`${api(`${userId}/media`)}?fields=id,permalink,timestamp&limit=50&access_token=${enc}`))
-    .filter((m) => new Date(m.timestamp).getTime() >= since);
+    ; // all recent posts; the 7-day limit applies to each comment, not the post
 
   const byId = rulesByMediaId();
   let sent = 0;
