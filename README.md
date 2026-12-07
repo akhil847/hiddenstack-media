@@ -1,3 +1,5 @@
-﻿# The Hidden Stack media
+# The Hidden Stack media
 
-Slide images for @hiddenstack.tech posts.
+Slide images and reels for @hiddenstack.tech posts.
+
+Auto-uploader for Instagram and YouTube: see [AUTOMATION.md](AUTOMATION.md).
