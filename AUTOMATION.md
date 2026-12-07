@@ -69,8 +69,7 @@ comment. The follow check and link need the person to reply, which opens a
 The bot runs on Cloudflare Workers (free plan), in `dm-worker/`. Instagram sends
 it a webhook the moment someone comments or DMs, and it answers in about a
 second. It reads the keywords from `dm-rules.json`, which the publish workflow
-rebuilds from `published/*/post.json` and `dm-config.json`. It renews its own
-Instagram token every Monday.
+rebuilds from `published/*/post.json` and `dm-config.json`.
 
 The GitHub workflow **Comment to DM (backup)** does the same job slowly. Run it
 by hand only if the worker was down. Do not schedule it while the worker is live.
@@ -152,37 +151,36 @@ or chat.
    Extension Form"). Approval can take a few weeks. Until then, each Short uploads
    as private, and you switch it to public in YouTube Studio with one tap.
 
-### 2. Instagram
+### 2. Instagram (done 2026-12-06)
 
-Needs a Creator or Business Instagram account.
+Needs a Creator or Business Instagram account. The token is the never-expiring
+business kind from Meta's **Unified login**, so it needs no refresh.
 
-1. Go to developers.facebook.com, then **My Apps**, then **Create app**, and pick
-   the use case for managing messaging and content on Instagram.
-2. In the app, open **Instagram**, then **API setup with Instagram login**.
-3. Under **Generate access tokens**, add @the.hiddenstack and click **Generate token**.
-   You get a long-lived token that lasts 60 days.
-4. Save it to GitHub yourself. The command asks for the value and hides it:
-
-   ```
-   & "C:\Program Files\GitHub CLI\gh.exe" secret set IG_ACCESS_TOKEN
-   ```
-
-You do not need App Review: the app is in development mode and posts only to
-your own account.
-
-### 3. Auto-refresh for the Instagram token
-
-1. On github.com go to **Settings**, then **Developer settings**, then
-   **Fine-grained tokens**, and create a token for only the `hiddenstack-media`
-   repo with **Secrets: Read and write**.
-2. Save it:
+1. At developers.facebook.com, create an app with the Instagram use case and
+   connect a Business portfolio.
+2. Under **App roles**, then **Roles**, add the Instagram account as an
+   **Instagram Tester**, then accept the invite on instagram.com.
+3. On the Instagram API setup page, create a configuration in step 1 (General,
+   system-user token, never expires, Instagram account).
+4. In step 2, add the account, click **Generate token**, and save it:
 
    ```
-   & "C:\Program Files\GitHub CLI\gh.exe" secret set GH_SECRETS_PAT
+   & "C:Program FilesGitHub CLIgh.exe" secret set IG_ACCESS_TOKEN
    ```
 
-The **Refresh Instagram token** workflow then renews the Instagram token every
-Monday, so it never expires.
+5. Save the account ID shown under the name as the `IG_USER_ID` secret.
+
+This token works on `graph.facebook.com`, which is what the scripts and the
+worker use. If you ever switch to an Instagram-login token (starts with
+`IGAA`), set `IG_GRAPH_HOST=graph.instagram.com` in the workflows and
+`IG_HOST` in `dm-worker/wrangler.toml`, and run the **Refresh Instagram
+token** workflow weekly. That needs a `GH_SECRETS_PAT` secret with
+"Secrets: Read and write" on this repo.
+
+### 3. Check the keys
+
+Run the **Check keys** workflow in the Actions tab. It tests YouTube and
+Instagram, posts nothing and shows no keys.
 
 ### 4. First test
 
