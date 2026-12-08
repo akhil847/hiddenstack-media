@@ -40,5 +40,17 @@
   "video": "reel.mp4",
   "video_release": "video-reel-21-muskvsmusk",
   "cover": "cover.png",
-  "status": {}
+  "status": {
+    "youtube": {
+      "attempts": 1,
+      "done": true,
+      "at": "2026-12-08T17:33:00.416Z",
+      "url": "https://youtube.com/shorts/tiO12-UNNus",
+      "id": "tiO12-UNNus"
+    },
+    "instagram": {
+      "attempts": 1,
+      "error": "POST /media -> 400: API access blocked."
+    }
+  }
 }
