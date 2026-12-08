@@ -1,5 +1,6 @@
 // Instagram Reels publishing (Instagram Graph API, business token).
-// Uses resumable upload, so the video does not need a public URL.
+// Default: Instagram fetches the video from its public GitHub release link (video_url).
+// The resumable byte upload (rupload) failed with ProcessingFailedError on Dec 8 2026; set IG_UPLOAD=resumable to try it again.
 import fs from 'node:fs';
 import { http, need, log, sleep } from './lib.mjs';
 
@@ -15,25 +16,28 @@ async function igUserId(token) {
   return body.user_id || body.id;
 }
 
-export async function uploadInstagram({ videoPath, coverUrl, post }) {
+export async function uploadInstagram({ videoPath, coverUrl, videoUrl, post }) {
   const token = need('IG_ACCESS_TOKEN');
   const ig = post.instagram || {};
   const userId = await igUserId(token);
 
   // 1. Create the Reel container.
+  const byUrl = videoUrl && process.env.IG_UPLOAD !== 'resumable';
   const params = new URLSearchParams({
     media_type: 'REELS',
-    upload_type: 'resumable',
     caption: post.caption || '',
     share_to_feed: String(ig.share_to_feed ?? true),
     access_token: token,
   });
+  if (byUrl) params.set('video_url', videoUrl);
+  else params.set('upload_type', 'resumable');
   if (coverUrl) params.set('cover_url', coverUrl);
   if (ig.thumb_offset_ms != null) params.set('thumb_offset', String(ig.thumb_offset_ms));
   const { body: container } = await http(api(`${userId}/media`), { method: 'POST', body: params });
   const cid = container.id;
 
-  // 2. Send the video bytes.
+  // 2. Send the video bytes (resumable mode only).
+  if (!byUrl) {
   const size = fs.statSync(videoPath).size;
   log(`Instagram: uploading ${(size / 1e6).toFixed(1)} MB to container ${cid}`);
   const up = await http(container.uri || `https://rupload.facebook.com/ig-api-upload/${VER}/${cid}`, {
@@ -42,6 +46,7 @@ export async function uploadInstagram({ videoPath, coverUrl, post }) {
     body: fs.readFileSync(videoPath),
   });
   if (up.body && up.body.success === false) throw new Error(`Instagram upload failed: ${JSON.stringify(up.body)}`);
+  } else log(`Instagram: container ${cid} fetching ${videoUrl}`);
 
   // 3. Wait for Instagram to process it (up to ~10 min).
   for (let i = 0; ; i++) {

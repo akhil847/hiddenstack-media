@@ -30,6 +30,13 @@ function ensureVideo(dir, post) {
   return videoPath;
 }
 
+// Public link to the video in its GitHub release (Instagram fetches it itself).
+function videoUrl(post) {
+  const repo = process.env.GITHUB_REPOSITORY;
+  if (!repo || !post.video_release) return null;
+  return `https://github.com/${repo}/releases/download/${post.video_release}/${post.video || 'reel.mp4'}`;
+}
+
 function coverUrl(slug, post) {
   const repo = process.env.GITHUB_REPOSITORY;
   if (!repo || !post.cover) return null;
@@ -71,6 +78,7 @@ for (const dir of listQueue()) {
         videoPath,
         coverPath: post.cover ? path.join(dir, post.cover) : null,
         coverUrl: coverUrl(slug, post),
+        videoUrl: videoUrl(post),
         post,
       });
       Object.assign(st, { done: true, at: new Date().toISOString(), ...result });
