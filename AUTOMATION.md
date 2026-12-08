@@ -208,3 +208,16 @@ Run **Publish reels** by hand with dry run ticked, then queue one real reel.
 - `scripts/dm-rules.mjs` builds `dm-rules.json` for the worker
 - `scripts/comment-dm.mjs` is the slow backup bot (`.github/workflows/comment-dm.yml`, manual only)
 - `.github/workflows/refresh-instagram-token.yml` renews the Instagram token weekly
+
+### Reliable post times: the worker starts the publish job
+
+GitHub's own `*/15` schedule often skips runs (on Dec 7 it ran only twice, and Reel 21 missed 7:30 PM).
+So the Cloudflare worker also runs at minutes 2, 17, 32 and 47 of every hour and asks GitHub to start
+"Publish reels" (a real run, `dry_run: false`). It needs one secret:
+
+1. On GitHub: Settings > Developer settings > Fine-grained tokens > Generate new token.
+   Repository access: only `hiddenstack-media`. Permissions: Actions: Read and write. Pick a long expiry.
+2. In PowerShell, in `hiddenstack-media\dm-worker`, run `npx wrangler secret put GH_TOKEN` and paste the token.
+
+Without the secret the worker logs "publish kick skipped" and nothing else changes. When the token
+expires, make a new one and repeat step 2.
