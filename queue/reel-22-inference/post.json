@@ -1,0 +1,46 @@
+{
+  "publish_at": "2026-12-09 19:00",
+  "timezone": "America/New_York",
+  "platforms": [
+    "instagram",
+    "youtube"
+  ],
+  "approved": true,
+  "approved_at": "2026-12-08T05:51:00.490Z",
+  "caption": "Anthropic will pay one engineer up to $850,000 a year. Not to build AI. To run it. 💸\n\nBuilding an AI model happens once. Running it happens every time you hit send. The chip reads your whole message at once, then writes the reply one word at a time, and every word is another full trip through the model.\n\nNow do that for millions of people, all day. OpenAI's bill for answering was reportedly over $8 billion in just nine months of 2025. Deloitte expects running AI to take about two-thirds of all AI computing this year.\n\nSo one percent cheaper is worth about $80 million. That's the inference engineer's job: shrink the model, pack more people onto each chip, and make the code inside the chip stop waiting.\n\nIt's not only Silicon Valley. OpenAI, Perplexity and Cohere all have open inference roles right now, and Bengaluru's Sarvam AI is hiring a Performance Engineer for inference too.\n\nThe thing worth keeping: almost everyone is learning to build AI. Hardly anyone is learning to run it. That gap is why the pay looks like this.\n\nWould you rather build AI, or run it? 👇\n\nComment INFERENCE and I'll DM you the roadmap (what to learn first, in order).\n\nFollow @the.hiddenstack for the hidden side of everything.\n\n#AI #ArtificialIntelligence #Inference #AIJobs #TechJobs #Anthropic #Claude #OpenAI #ChatGPT #GPU #MachineLearning #SoftwareEngineer #TechCareers #CodingLife #TheHiddenStack",
+  "youtube": {
+    "title": "The $850,000 AI Job Nobody Talks About (It's Not Building AI) #shorts",
+    "tags": [
+      "inference engineer",
+      "AI inference",
+      "AI jobs",
+      "Anthropic job",
+      "$850K job",
+      "how ChatGPT works",
+      "how AI answers",
+      "GPU",
+      "AI careers",
+      "machine learning jobs",
+      "tech jobs 2026",
+      "OpenAI cost",
+      "vLLM",
+      "CUDA",
+      "Sarvam AI"
+    ],
+    "privacy": "public",
+    "category_id": "28"
+  },
+  "instagram": {
+    "share_to_feed": true
+  },
+  "dm": {
+    "keyword": [
+      "INFERENCE"
+    ],
+    "link": "https://akhil847.github.io/hiddenstack-media/inference.html"
+  },
+  "video": "reel.mp4",
+  "video_release": "video-reel-22-inference",
+  "cover": "cover.png",
+  "status": {}
+}
