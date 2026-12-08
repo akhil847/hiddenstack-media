@@ -49,8 +49,8 @@
       "id": "tiO12-UNNus"
     },
     "instagram": {
-      "attempts": 1,
-      "error": "POST /media -> 400: API access blocked."
+      "attempts": 2,
+      "error": "POST https://rupload.facebook.com/ig-api-upload/v27.0/18014346035823652 -> 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
     }
   }
 }
