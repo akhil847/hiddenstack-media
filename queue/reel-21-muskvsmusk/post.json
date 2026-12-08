@@ -49,8 +49,7 @@
       "id": "tiO12-UNNus"
     },
     "instagram": {
-      "attempts": 2,
-      "error": "POST https://rupload.facebook.com/ig-api-upload/v27.0/18014346653823652 -> 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
+      "attempts": 0
     }
   }
 }
