@@ -11,6 +11,7 @@ IG_HOST = "graph.facebook.com"
 binding = "DM"
 id = "4be4285358844d9796242e53c9369b98"
 
-# Weekly token refresh. Does nothing for the never-expiring business token.
+# Every 15 min: start the GitHub publish workflow (GitHub's own schedule skips runs).
+# Weekly: token refresh (does nothing for the never-expiring business token).
 [triggers]
-crons = ["17 6 * * 1"]
+crons = ["2,17,32,47 * * * *", "17 6 * * 1"]

@@ -182,6 +182,19 @@ export async function handle(env, payload) {
   return out;
 }
 
+const PUBLISH_CRON = '2,17,32,47 * * * *';
+// Needs secret GH_TOKEN: a fine-grained token for akhil847/hiddenstack-media with Actions: read and write.
+async function kickPublish(env) {
+  if (!env.GH_TOKEN) return console.log('publish kick skipped: GH_TOKEN not set');
+  const repo = env.GH_REPO || 'akhil847/hiddenstack-media';
+  const res = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/publish.yml/dispatches`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${env.GH_TOKEN}`, Accept: 'application/vnd.github+json', 'User-Agent': 'hiddenstack-dm-worker', 'X-GitHub-Api-Version': '2022-11-28' },
+    body: JSON.stringify({ ref: 'main', inputs: { dry_run: false } }),
+  });
+  console.log('publish kick', res.status, res.status === 204 ? 'ok' : await res.text());
+}
+
 export default {
   async fetch(req, env, ctx) {
     setHost(env);
@@ -208,9 +221,12 @@ export default {
     return new Response('method not allowed', { status: 405 });
   },
 
+  // Every 15 min: start the "Publish reels" GitHub workflow, because GitHub's own
+  // schedule often skips runs (Dec 7: only 2 runs all day, Reel 21 missed 7:30 PM).
   // Weekly: refresh a 60-day Instagram-login token and keep it in KV.
-  // The never-expiring business token needs no refresh, so this only runs on graph.instagram.com.
-  async scheduled(_event, env) {
+  async scheduled(event, env, ctx) {
+    if (event.cron === PUBLISH_CRON) return ctx.waitUntil(kickPublish(env));
+    // The never-expiring business token needs no refresh, so this only runs on graph.instagram.com.
     if ((env.IG_HOST || 'graph.facebook.com') !== 'graph.instagram.com') return;
     const tok = await token(env);
     const res = await fetch(`https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=${encodeURIComponent(tok)}`);
