@@ -42,5 +42,21 @@
   "video": "reel.mp4",
   "video_release": "video-reel-22-inference",
   "cover": "cover.png",
-  "status": {}
+  "status": {
+    "instagram": {
+      "attempts": 1,
+      "done": true,
+      "at": "2026-12-09T00:03:57.255Z",
+      "id": "17902627338394070",
+      "url": "https://www.instagram.com/reel/DgtPynoO5pR/"
+    },
+    "youtube": {
+      "attempts": 1,
+      "done": true,
+      "at": "2026-12-09T00:04:02.716Z",
+      "id": "ql6yBc58scw",
+      "url": "https://youtube.com/shorts/ql6yBc58scw",
+      "privacy": "public"
+    }
+  }
 }
