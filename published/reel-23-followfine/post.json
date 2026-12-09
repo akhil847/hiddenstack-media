@@ -41,5 +41,21 @@
   "video": "reel.mp4",
   "video_release": "video-reel-23-followfine",
   "cover": "cover.png",
-  "status": {}
+  "status": {
+    "instagram": {
+      "attempts": 1,
+      "done": true,
+      "at": "2026-12-09T15:19:25.879Z",
+      "id": "18456286954125339",
+      "url": "https://www.instagram.com/reel/Dgu4jaUoKGr/"
+    },
+    "youtube": {
+      "attempts": 1,
+      "done": true,
+      "at": "2026-12-09T15:19:31.713Z",
+      "id": "wQrWoNZg7N4",
+      "url": "https://youtube.com/shorts/wQrWoNZg7N4",
+      "privacy": "public"
+    }
+  }
 }
