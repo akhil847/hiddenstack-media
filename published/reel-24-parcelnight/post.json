@@ -42,5 +42,21 @@
   "video": "reel.mp4",
   "video_release": "video-reel-24-parcelnight",
   "cover": "cover.png",
-  "status": {}
+  "status": {
+    "instagram": {
+      "attempts": 1,
+      "done": true,
+      "at": "2026-12-10T00:33:52.418Z",
+      "id": "18018195516005203",
+      "url": "https://www.instagram.com/reel/Dgv4AxSBqx9/"
+    },
+    "youtube": {
+      "attempts": 1,
+      "done": true,
+      "at": "2026-12-10T00:33:56.710Z",
+      "id": "W4-ol85DkoM",
+      "url": "https://youtube.com/shorts/W4-ol85DkoM",
+      "privacy": "public"
+    }
+  }
 }
