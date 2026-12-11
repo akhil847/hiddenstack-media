@@ -1,0 +1,46 @@
+{
+  "publish_at": "2026-12-11 09:00",
+  "timezone": "America/New_York",
+  "platforms": [
+    "instagram",
+    "youtube"
+  ],
+  "approved": true,
+  "approved_at": "2026-12-11T13:27:42.288Z",
+  "caption": "Your Christmas tree started 30 metres up a wild fir in Georgia. 🌲🧗\n\nEurope's favourite Christmas tree is the Nordmann fir, about 45 million a year. Most of them start as seeds from wild forests in the Racha mountains of Georgia. The country, not the US state.\n\nThe seeds hide in cones at the very top of trees that can grow past 50 metres. So every autumn, men from the villages climb up and pick them by hand, for about 21 cents a pound. Many have no harness. Some have fallen.\n\nThe seeds go to Denmark, where farms grow them for about ten years. Then the trees are trucked across Europe and sold for 50 euros or more.\n\nThere is a fairer way. A few Danish firms pay pickers more and give them harnesses and training. But most trees don't come from them.\n\nWould you pay more for a fair one? 👇\n\nComment FIR and I'll DM you the full story from the mountain.\n\nFollow @the.hiddenstack for the hidden side of everything.\n\n#ChristmasTree #Christmas #NordmannFir #Georgia #Denmark #Europe #HowItsMade #HiddenSide #FairTrade #Christmas2026 #Forest #Holiday #SupplyChain #DidYouKnow #TheHiddenStack",
+  "youtube": {
+    "title": "Who Climbed 30m Up a Tree for Your Christmas Tree? #shorts",
+    "tags": [
+      "Christmas tree",
+      "Nordmann fir",
+      "Georgia",
+      "Racha",
+      "Denmark",
+      "pine cone pickers",
+      "how it's made",
+      "Christmas tree farms",
+      "fair trade",
+      "Europe",
+      "hidden side",
+      "supply chain",
+      "Christmas 2026",
+      "explained",
+      "Christmas facts"
+    ],
+    "privacy": "public",
+    "category_id": "28"
+  },
+  "instagram": {
+    "share_to_feed": true
+  },
+  "dm": {
+    "keyword": [
+      "FIR"
+    ],
+    "link": "https://www.nationalgeographic.com/science/article/georgia-mountains-christmas-tree-harvesting-fair-trees-danger"
+  },
+  "video": "reel.mp4",
+  "video_release": "video-reel-26-firclimb",
+  "cover": "cover.png",
+  "status": {}
+}
