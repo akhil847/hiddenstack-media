@@ -42,5 +42,21 @@
   "video": "reel.mp4",
   "video_release": "video-reel-26-firclimb",
   "cover": "cover.png",
-  "status": {}
+  "status": {
+    "instagram": {
+      "attempts": 1,
+      "done": true,
+      "at": "2026-12-11T14:04:02.888Z",
+      "id": "17948631831371156",
+      "url": "https://www.instagram.com/reel/Dgz5gUIhHam/"
+    },
+    "youtube": {
+      "attempts": 1,
+      "done": true,
+      "at": "2026-12-11T14:04:08.941Z",
+      "id": "XDZtY2OrrSI",
+      "url": "https://youtube.com/shorts/XDZtY2OrrSI",
+      "privacy": "public"
+    }
+  }
 }
