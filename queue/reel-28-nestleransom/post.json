@@ -1,0 +1,46 @@
+{
+  "publish_at": "2026-12-12 12:00",
+  "timezone": "America/New_York",
+  "platforms": [
+    "instagram",
+    "youtube"
+  ],
+  "approved": true,
+  "approved_at": "2026-12-12T16:40:26.043Z",
+  "caption": "Two hacker gangs say they broke into Nestlé. One wants $80 million by December 26. 🎄🔓\n\nFirst, a gang called Emperador put Nestlé on its leak site: 51 GB of files, staff ID photos and payment logs. Pay in Bitcoin or Monero by Boxing Day, or it all goes public.\n\nA day later, a second gang, The Cabal, posted almost a million records from Nestlé's staff directory. The two stories don't match, and nobody knows yet if they're connected.\n\nNestlé, the company behind KitKat and Nescafé, confirmed that some staff, customer and partner data was taken. It says its factories and sales are fine. It hasn't said a word about the ransom.\n\nThe hidden part: modern ransom gangs don't lock your screens anymore. They copy the data, post a sample to prove it, and start a clock. This one ends at Christmas, when half the office is on holiday. $80 million would be the biggest ransom ever paid.\n\nKeep this one: after a leak come the fake \"Nestlé\" emails and calls asking for your login or card. Real companies don't ask for that. Don't answer them.\n\nSo does Nestlé pay, or does it all leak? Tell me below 👇\n\nComment RANSOM and I'll DM you the full story.\n\nFollow @the.hiddenstack for the hidden side of everything.\n\n#Nestle #KitKat #Nescafe #Ransomware #DataBreach #CyberAttack #Hackers #CyberSecurity #Ransom #Christmas #DataLeak #Phishing #InfoSec #TechNews #HiddenSide #TheHiddenStack",
+  "youtube": {
+    "title": "Two Hacker Gangs Say They Hit Nestlé. One Wants $80M by Dec 26 #shorts",
+    "tags": [
+      "Nestle",
+      "Nestle hack",
+      "Nestle data breach",
+      "KitKat",
+      "Nescafe",
+      "ransomware",
+      "Emperador",
+      "The Cabal",
+      "$80 million ransom",
+      "data breach",
+      "cyber attack",
+      "hackers",
+      "phishing",
+      "Christmas ransom",
+      "cybersecurity news"
+    ],
+    "privacy": "public",
+    "category_id": "28"
+  },
+  "instagram": {
+    "share_to_feed": true
+  },
+  "dm": {
+    "keyword": [
+      "RANSOM"
+    ],
+    "link": "https://www.bleepingcomputer.com/news/security/nestl-confirms-cyberattack-impacting-customer-partner-data/"
+  },
+  "video": "reel.mp4",
+  "video_release": "video-reel-28-nestleransom",
+  "cover": "cover.png",
+  "status": {}
+}
