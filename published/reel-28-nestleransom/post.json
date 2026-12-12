@@ -42,5 +42,21 @@
   "video": "reel.mp4",
   "video_release": "video-reel-28-nestleransom",
   "cover": "cover.png",
-  "status": {}
+  "status": {
+    "instagram": {
+      "attempts": 1,
+      "done": true,
+      "at": "2026-12-12T17:04:03.308Z",
+      "id": "18113730160939510",
+      "url": "https://www.instagram.com/reel/Dg2y6kYgYvT/"
+    },
+    "youtube": {
+      "attempts": 1,
+      "done": true,
+      "at": "2026-12-12T17:04:09.120Z",
+      "id": "x5u_DKIs5Cw",
+      "url": "https://youtube.com/shorts/x5u_DKIs5Cw",
+      "privacy": "public"
+    }
+  }
 }
