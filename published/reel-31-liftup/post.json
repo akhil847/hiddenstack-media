@@ -38,5 +38,21 @@
   "video": "reel.mp4",
   "video_release": "video-reel-31-liftup",
   "cover": null,
-  "status": {}
+  "status": {
+    "instagram": {
+      "attempts": 1,
+      "done": true,
+      "at": "2026-12-12T23:04:02.543Z",
+      "id": "18078875660772827",
+      "url": "https://www.instagram.com/reel/Dg3cF75hqHR/"
+    },
+    "youtube": {
+      "attempts": 1,
+      "done": true,
+      "at": "2026-12-12T23:04:04.587Z",
+      "id": "GexA4CKHNVg",
+      "url": "https://youtube.com/shorts/GexA4CKHNVg",
+      "privacy": "public"
+    }
+  }
 }
