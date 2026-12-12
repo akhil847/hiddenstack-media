@@ -1,0 +1,42 @@
+{
+  "publish_at": "2026-12-12 18:00",
+  "timezone": "America/New_York",
+  "platforms": [
+    "instagram",
+    "youtube"
+  ],
+  "approved": true,
+  "approved_at": "2026-12-12T21:15:58.360Z",
+  "caption": "A lift can't fall. So why did one crash into the ceiling? 🛗\n\nAn empty car is lighter than its counterweight, so a runaway lift goes up, not down.\n\nSend this to someone who takes the stairs because they don't trust the lift.\n\n#lift #elevator #howitworks #engineering #TheHiddenStack",
+  "youtube": {
+    "title": "Why Your Lift Is More Scared of Going UP 😮",
+    "tags": [
+      "lift",
+      "elevator",
+      "how elevators work",
+      "elevator safety",
+      "counterweight",
+      "overspeed governor",
+      "safety gear",
+      "rope gripper",
+      "Empire State Building elevator",
+      "1995 elevator",
+      "how it works",
+      "engineering",
+      "3D animation",
+      "explained"
+    ],
+    "description": "Every safety part in a lift, and the one direction most people never think about. #howitworks #elevator #shorts",
+    "privacy": "public",
+    "category_id": "28"
+  },
+  "pinned_comment": "More from the shaft: the overspeed governor trips at about 115% of normal speed. Elisha Otis showed the safety brake in 1854 by having the rope cut under himself (\"All safe, gentlemen\"). The counterweight is the car plus about 40-50% of the load. Two parts we cut for time: buffers in the pit catch a car that overshoots, and door interlocks stop the car until every door is locked. Hong Kong, 2018: a lift hit the top of its shaft with its ropes still whole.",
+  "instagram": {
+    "share_to_feed": true
+  },
+  "dm": null,
+  "video": "reel.mp4",
+  "video_release": "video-reel-31-liftup",
+  "cover": null,
+  "status": {}
+}
