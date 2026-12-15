@@ -1,0 +1,38 @@
+{
+  "publish_at": "2026-12-15 19:30",
+  "timezone": "America/New_York",
+  "platforms": [
+    "instagram",
+    "youtube"
+  ],
+  "approved": true,
+  "approved_at": "2026-12-15T19:31:18.125Z",
+  "caption": "Your tap water came from a brown river. See that pipe upstream? 🚰\n\nAbout half of US river water plants have a town's treated wastewater pouring in upstream.\n\nSend this to the friend who only drinks bottled.\n\n#howitworks #tapwater #drinkingwater #watertreatment #TheHiddenStack",
+  "youtube": {
+    "title": "Where Does Your Tap Water Actually Come From? 😳",
+    "tags": [
+      "tap water",
+      "where does tap water come from",
+      "water treatment",
+      "how water treatment works",
+      "drinking water",
+      "water tower",
+      "sand filter",
+      "chlorine",
+      "wastewater",
+      "how it works"
+    ],
+    "description": "From a brown river to your kitchen tap, every hidden step, and the pipe upstream nobody mentions. #howitworks #tapwater #shorts",
+    "privacy": "public",
+    "category_id": "28"
+  },
+  "pinned_comment": "More from the pipes: about 61% of US public-supply water comes from rivers, lakes and reservoirs (USGS). A 100-foot water tower gives about 43 psi at ground level, which is why your house needs no pump. Plants leave a little chlorine in on purpose (states want at least about 0.2 mg/L) so the water stays clean all the way through the pipes. In dry weather, researchers found some river intakes where more than 80% of the flow was treated wastewater. And it's safe: that water gets cleaned once at the sewage plant and again at the drinking-water plant.",
+  "instagram": {
+    "share_to_feed": true
+  },
+  "dm": null,
+  "video": "reel.mp4",
+  "video_release": "video-reel-33-tapwater",
+  "cover": null,
+  "status": {}
+}
