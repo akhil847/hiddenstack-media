@@ -4,7 +4,8 @@
 //   node scripts/add-post.mjs --reel "../Insta/Reel 19 - OpenAI missed Nvidia paid" \
 //     --slug reel-19-openaimiss --at "2026-12-07 12:30" --platforms instagram,youtube --approved [--push]
 //
-// Reads <reel>/caption.txt (IG caption + "YouTube title:" / "YouTube tags:" lines),
+// Reads <reel>/caption.txt (IG caption + "YouTube title:" / "YouTube tags:" / "YouTube description:" /
+// "Pinned comment:" lines; the pinned comment is stored for the user to post and pin by hand),
 // the cover (COVER.png) and the "* FINAL.mp4". The video goes to a GitHub Release
 // (reels are ~90 MB, too close to GitHub's 100 MB file limit); post.json and the
 // cover go into queue/<slug>/.
@@ -36,7 +37,9 @@ const platforms = String(args.platforms || 'instagram,youtube').split(',').map((
 const files = fs.readdirSync(reelDir);
 const video = args.video ? path.resolve(args.video) : path.join(reelDir, files.find((f) => /FINAL\.mp4$/i.test(f)) || '');
 if (!fs.existsSync(video) || !video.endsWith('.mp4')) fail(`no "* FINAL.mp4" in ${reelDir} (or pass --video)`);
-const coverName = files.find((f) => /^cover\.png$/i.test(f));
+// Cover: "COVER.png", or the Insta folder's usual "Reel NN - COVER.png".
+const coverName = files.find((f) => /^cover\.png$/i.test(f)) || files.find((f) => /(^|[\s_-])cover\.png$/i.test(f));
+if (!coverName) console.warn(`warning: no cover PNG in ${reelDir}; the post goes out without a custom cover`);
 const captionFile = path.join(reelDir, 'caption.txt');
 if (!fs.existsSync(captionFile)) fail(`no caption.txt in ${reelDir}`);
 
@@ -45,13 +48,19 @@ if (!fs.existsSync(captionFile)) fail(`no caption.txt in ${reelDir}`);
 // "DM message: ..." (only for the follow-first link message, use {link}).
 let ytTitle = '';
 let ytTags = [];
+let ytDesc = '';
+let pinned = '';
 const dm = {};
 const captionLines = [];
 for (const line of fs.readFileSync(captionFile, 'utf8').replace(/\r/g, '').split('\n')) {
   const t = line.match(/^YouTube title:\s*(.+)$/i);
   const g = line.match(/^YouTube tags:\s*(.+)$/i);
   const d = line.match(/^DM (keyword|link|message):\s*(.+)$/i);
-  if (t) ytTitle = t[1].trim();
+  const yd = line.match(/^YouTube description:\s*(.+)$/i);
+  const pc = line.match(/^Pinned comment:\s*(.+)$/i);
+  if (yd) ytDesc = yd[1].trim();
+  else if (pc) pinned = pc[1].trim();
+  else if (t) ytTitle = t[1].trim();
   else if (g) ytTags = g[1].split(',').map((s) => s.trim()).filter(Boolean);
   else if (d) dm[d[1].toLowerCase()] = d[2].trim();
   else captionLines.push(line);
@@ -63,7 +72,8 @@ if (!caption) fail('caption.txt has no caption text');
 if (platforms.includes('youtube') && !ytTitle) fail('caption.txt needs a "YouTube title:" line');
 if (caption.length > 2200) fail(`Instagram caption is ${caption.length} chars, max 2200`);
 const hashtags = (caption.match(/#\w+/g) || []).length;
-if (hashtags > 30) fail(`Instagram allows 30 hashtags, caption has ${hashtags}`);
+// Instagram caps reels at 5 hashtags (since Dec 2025); distribution playbook 2026-12-12.
+if (hashtags > 5) fail(`Instagram allows 5 hashtags per reel, caption has ${hashtags}`);
 
 const dir = path.join(QUEUE, args.slug);
 if (fs.existsSync(dir)) fail(`queue/${args.slug} already exists`);
@@ -78,7 +88,8 @@ const post = {
   approved: true,
   approved_at: new Date().toISOString(),
   caption,
-  youtube: { title: ytTitle, tags: ytTags, privacy: 'public', category_id: '28' },
+  youtube: { title: ytTitle, tags: ytTags, ...(ytDesc ? { description: ytDesc } : {}), privacy: 'public', category_id: '28' },
+  pinned_comment: pinned || null,
   instagram: { share_to_feed: true },
   dm: dm.keyword
     ? { keyword: dm.keyword.split(',').map((s) => s.trim()).filter(Boolean), link: dm.link, ...(dm.message ? { link_message: dm.message } : {}) }
@@ -90,6 +101,7 @@ const post = {
 };
 writePost(path.join(dir, 'post.json'), post);
 console.log(`queued queue/${args.slug} for ${args.at} ${tz} (${due.toISOString()}) on ${platforms.join(' + ')}`);
+if (pinned) console.log(`pinned comment to post and pin after it goes live:\n  ${pinned}`);
 
 const ghBin = process.env.GH_BIN || (process.platform === 'win32' ? 'C:\\Program Files\\GitHub CLI\\gh.exe' : 'gh');
 const run = (bin, a) => execFileSync(bin, a, { cwd: ROOT, stdio: 'inherit' });
