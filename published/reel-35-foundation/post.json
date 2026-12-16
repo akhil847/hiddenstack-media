@@ -34,5 +34,21 @@
   "video": "reel.mp4",
   "video_release": "video-reel-35-foundation",
   "cover": "cover.png",
-  "status": {}
+  "status": {
+    "instagram": {
+      "attempts": 1,
+      "done": true,
+      "at": "2026-12-16T16:05:03.297Z",
+      "id": "18000941916072385",
+      "url": "https://www.instagram.com/reel/DhA_UOchk7X/"
+    },
+    "youtube": {
+      "attempts": 1,
+      "done": true,
+      "at": "2026-12-16T16:05:11.076Z",
+      "id": "BKcKNf-carQ",
+      "url": "https://youtube.com/shorts/BKcKNf-carQ",
+      "privacy": "public"
+    }
+  }
 }
