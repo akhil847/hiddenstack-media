@@ -34,5 +34,21 @@
   "video": "reel.mp4",
   "video_release": "video-reel-33-tapwater",
   "cover": "cover.png",
-  "status": {}
+  "status": {
+    "instagram": {
+      "attempts": 1,
+      "done": true,
+      "at": "2026-12-16T01:34:17.694Z",
+      "id": "17971466007227551",
+      "url": "https://www.instagram.com/reel/Dg_bq4wzgOs/"
+    },
+    "youtube": {
+      "attempts": 1,
+      "done": true,
+      "at": "2026-12-16T01:34:23.355Z",
+      "id": "scOKon81_OE",
+      "url": "https://youtube.com/shorts/scOKon81_OE",
+      "privacy": "public"
+    }
+  }
 }
