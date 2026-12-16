@@ -1,0 +1,37 @@
+{
+  "publish_at": "2026-12-16 19:30",
+  "timezone": "America/New_York",
+  "platforms": [
+    "instagram",
+    "youtube"
+  ],
+  "approved": true,
+  "approved_at": "2026-12-16T19:17:05.316Z",
+  "caption": "Why is there always water in your toilet? It's the only thing keeping the sewer gas out. 🚽\n\nThat gurgle at the end of a flush is air breaking the siphon.\n\nSend this to someone who thinks the water in the toilet is just leftover.\n\n#howitworks #toilet #plumbing #engineering #TheHiddenStack",
+  "youtube": {
+    "title": "Why Your Toilet Always Has Water in It 🚽",
+    "tags": [
+      "how a toilet works",
+      "toilet flush",
+      "siphon",
+      "trap seal",
+      "sewer gas",
+      "why is there water in the toilet",
+      "toilet gurgle",
+      "plumbing",
+      "how it works"
+    ],
+    "description": "The water in your bowl isn't leftover. It's a lock on the sewer pipe. #howitworks #plumbing #shorts",
+    "privacy": "public",
+    "category_id": "28"
+  },
+  "pinned_comment": "More about your toilet: no water in the tank? Pour about 1.6 gallons fast into the bowl and it still flushes, because the tank is just a quick bucket. That gurgle is how you know you have a siphon toilet (many European and Indian washdown bowls don't siphon). And a WaterSense toilet saves a family nearly 13,000 gallons a year (EPA).",
+  "instagram": {
+    "share_to_feed": true
+  },
+  "dm": null,
+  "video": "reel.mp4",
+  "video_release": "video-reel-37-toilet",
+  "cover": "cover.png",
+  "status": {}
+}
