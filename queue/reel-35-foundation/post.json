@@ -1,0 +1,38 @@
+{
+  "publish_at": "2026-12-16 11:00",
+  "timezone": "America/New_York",
+  "platforms": [
+    "instagram",
+    "youtube"
+  ],
+  "approved": true,
+  "approved_at": "2026-12-16T13:03:27.902Z",
+  "caption": "Why your house doesn't sink or crack: the ice under it pushes harder than your house ever could. 🧊\n\nFrost heave can push up with up to 10 tons on every square foot.\n\nSend this to someone with a crack in their basement wall.\n\n#howitworks #foundation #construction #homeowner #TheHiddenStack",
+  "youtube": {
+    "title": "Why Your House Doesn't Sink Into the Ground 🧊",
+    "tags": [
+      "house foundation",
+      "frost heave",
+      "frost line",
+      "footing",
+      "how foundations work",
+      "why houses don't sink",
+      "basement waterproofing",
+      "footing drain",
+      "sump pump",
+      "how it works"
+    ],
+    "description": "Only one part of your house fights its weight. Everything else fights water. #howitworks #foundation #shorts",
+    "privacy": "public",
+    "category_id": "28"
+  },
+  "pinned_comment": "More from under your house: building codes assume clay or silt holds only about 1,500 lb per square foot (IRC R401.4.1), which is why the footing is wider than the wall. Steel rebar runs inside because concrete cracks when it bends. Below ground the walls get a black damp-proofing coat, and the slab sits on gravel over a plastic vapour barrier. In soaked ground, water pushes about 500 lb per square foot on the bottom of an 8-foot wall. Frost depth is set locally, from a few inches in the south to several feet up north.",
+  "instagram": {
+    "share_to_feed": true
+  },
+  "dm": null,
+  "video": "reel.mp4",
+  "video_release": "video-reel-35-foundation",
+  "cover": "cover.png",
+  "status": {}
+}
