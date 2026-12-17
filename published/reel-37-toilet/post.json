@@ -33,5 +33,21 @@
   "video": "reel.mp4",
   "video_release": "video-reel-37-toilet",
   "cover": "cover.png",
-  "status": {}
+  "status": {
+    "instagram": {
+      "attempts": 1,
+      "done": true,
+      "at": "2026-12-17T00:33:58.126Z",
+      "id": "18106406303548102",
+      "url": "https://www.instagram.com/reel/DhB5lXePqUb/"
+    },
+    "youtube": {
+      "attempts": 1,
+      "done": true,
+      "at": "2026-12-17T00:34:04.864Z",
+      "id": "6UnWXFbkWFg",
+      "url": "https://youtube.com/shorts/6UnWXFbkWFg",
+      "privacy": "public"
+    }
+  }
 }
