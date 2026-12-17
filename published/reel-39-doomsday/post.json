@@ -34,5 +34,21 @@
   "video": "reel.mp4",
   "video_release": "video-reel-39-doomsday",
   "cover": "cover.png",
-  "status": {}
+  "status": {
+    "instagram": {
+      "attempts": 1,
+      "done": true,
+      "at": "2026-12-17T18:03:59.472Z",
+      "id": "18364693192220175",
+      "url": "https://www.instagram.com/reel/DhDxvtpSK2b/"
+    },
+    "youtube": {
+      "attempts": 1,
+      "done": true,
+      "at": "2026-12-17T18:04:03.769Z",
+      "id": "kylvRRJT1_M",
+      "url": "https://youtube.com/shorts/kylvRRJT1_M",
+      "privacy": "public"
+    }
+  }
 }
